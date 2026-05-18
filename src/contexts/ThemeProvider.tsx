@@ -1,0 +1,43 @@
+import { createContext, useEffect, useState, type ReactNode } from "react";
+
+type Theme = "light" | "dark";
+
+interface ThemeContextType {
+  theme: Theme;
+  toggleTheme: () => void;
+}
+
+export const ThemeContext = createContext<ThemeContextType | null>(null);
+
+interface Props {
+  children: ReactNode;
+}
+
+const ThemeProvider = ({ children }: Props) => {
+  const [theme, setTheme] = useState<Theme>(() => {
+    const saved = localStorage.getItem("character-counter-theme") as Theme;
+
+    if (saved) return saved;
+
+    if (window.matchMedia("(prefers-color-scheme: dark)").matches)
+      return "dark";
+
+    return "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("character-counter-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () =>
+    setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
+
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+export default ThemeProvider;
