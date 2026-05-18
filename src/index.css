@@ -109,6 +109,31 @@ svg {
   }
 }
 
+/* TYPOGRAPHY */
 body {
   font-family: var(--ff-primary);
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.heading-xl {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: var(--fw-bold);
+}
+
+.heading-large {
+  font-size: 1.5rem;
+  font-weight: var(--fw-semibold);
+}
+
+.text-med {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 37.5em) {
+  .heading-xl {
+    font-size: 4rem;
+  }
 }
