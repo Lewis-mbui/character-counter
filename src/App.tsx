@@ -22,7 +22,7 @@ function App() {
           <img src={theme === "dark" ? sunIcon : moonIcon} alt="" />
         </button>
       </header>
-      <div className="intro">Intro</div>
+      <h1 className="intro | heading-xl">Analyze your text in real-time.</h1>
       <div className="text-display">Text display</div>
       <div className="text-stats">Text stats</div>
     </div>
