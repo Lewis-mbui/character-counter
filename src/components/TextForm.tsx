@@ -13,6 +13,23 @@ const TextForm = ({
   onChangeText,
   onChangeLimit,
 }: Props) => {
+  const handleLimitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const newLimit = e.target.value;
+
+    const regex = /^[0-9]+$/;
+
+    if (!newLimit.trim()) {
+      onChangeLimit(0);
+      return;
+    }
+
+    if (!regex.test(newLimit)) return;
+
+    if (newLimit.length > 5) return;
+
+    onChangeLimit(parseInt(e.target.value));
+  };
+
   return (
     <div className="text-display">
       <div className="text-group">
@@ -23,7 +40,7 @@ const TextForm = ({
           value={text}
           onChange={(e) => onChangeText(e.target.value)}
         ></textarea>
-        {textLimit && text.length > textLimit && (
+        {textLimit !== null && text.length > textLimit && (
           <p className="error-message">Limit reached</p>
         )}
       </div>
@@ -41,11 +58,12 @@ const TextForm = ({
           />
           <label htmlFor="limit">Set Character Limit</label>
         </div>
-        {textLimit && (
+        {textLimit !== null && (
           <input
             value={textLimit}
-            onChange={(e) => onChangeLimit(parseInt(e.target.value))}
+            onChange={handleLimitChange}
             type="text"
+            inputMode="decimal"
             name=""
             id=""
           />
