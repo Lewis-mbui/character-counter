@@ -154,3 +154,33 @@ body {
     font-size: 4rem;
   }
 }
+
+/* Utility classes */
+.grid {
+  display: grid;
+  gap: var(--gap-grid, 1rem);
+}
+
+.flex {
+  display: fles;
+  align-items: center;
+  gap: var(--gap-flex, 1rem);
+}
+
+/* APP */
+.app {
+  --gap-grid: 2.5rem;
+  width: min(calc(100% - 2rem), 61.875rem);
+  margin: 0 auto;
+  outline: 2px solid red;
+}
+
+.app > * {
+  background-color: lightblue;
+}
+
+@media (min-width: 37.5em) {
+  .app {
+    width: min(calc(100% - 4rem), 61.875rem);
+  }
+}
