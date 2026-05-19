@@ -13,6 +13,8 @@ const TextForm = ({
   onChangeText,
   onChangeLimit,
 }: Props) => {
+  const hasError = textLimit !== null && text.length > textLimit;
+
   const handleLimitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newLimit = e.target.value;
 
@@ -34,43 +36,45 @@ const TextForm = ({
     <div className="text-form">
       <div className="text-group | grid">
         <textarea
+          className={`text-input | text-med ${hasError ? "error" : ""}`}
           placeholder="Start typing here...(or paste your text)"
           name=""
           id=""
           value={text}
           onChange={(e) => onChangeText(e.target.value)}
         ></textarea>
-        {textLimit !== null && text.length > textLimit && (
-          <p className="error-message">Limit reached</p>
-        )}
+        {hasError && <p className="error-message">Limit reached</p>}
       </div>
-      <div className="text__actions">
-        <div className="action__group">
-          <input type="checkbox" name="" id="spaces" />
-          <label htmlFor="spaces">Exclude Spaces</label>
+      <div className="text__extras | flex">
+        <div className="text__actions | flex">
+          <div className="action__group | flex">
+            <input type="checkbox" name="" id="spaces" />
+            <label htmlFor="spaces">Exclude Spaces</label>
+          </div>
+          <div className="action__group | flex">
+            <input
+              checked={textLimit === null ? false : true}
+              onChange={() => toggleLimit()}
+              type="checkbox"
+              name=""
+              id="limit"
+            />
+            <label htmlFor="limit">Set Character Limit</label>
+          </div>
+          {textLimit !== null && (
+            <input
+              className="limit-input"
+              value={textLimit}
+              onChange={handleLimitChange}
+              type="text"
+              inputMode="decimal"
+              name=""
+              id=""
+            />
+          )}
         </div>
-        <div className="action__group">
-          <input
-            checked={textLimit === null ? false : true}
-            onChange={() => toggleLimit()}
-            type="checkbox"
-            name=""
-            id="limit"
-          />
-          <label htmlFor="limit">Set Character Limit</label>
-        </div>
-        {textLimit !== null && (
-          <input
-            value={textLimit}
-            onChange={handleLimitChange}
-            type="text"
-            inputMode="decimal"
-            name=""
-            id=""
-          />
-        )}
+        <p className="text-reading-time">Approx reading time: &lt;1 minute</p>
       </div>
-      <p>Approx reading time: &lt;1 minute</p>
     </div>
   );
 };
