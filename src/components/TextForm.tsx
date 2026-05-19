@@ -31,8 +31,8 @@ const TextForm = ({
   };
 
   return (
-    <div className="text-display">
-      <div className="text-group">
+    <div className="text-form">
+      <div className="text-group | grid">
         <textarea
           placeholder="Start typing here...(or paste your text)"
           name=""
@@ -51,6 +51,7 @@ const TextForm = ({
         </div>
         <div className="action__group">
           <input
+            checked={textLimit === null ? false : true}
             onChange={() => toggleLimit()}
             type="checkbox"
             name=""
