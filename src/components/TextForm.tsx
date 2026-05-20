@@ -48,7 +48,11 @@ const TextForm = ({
           value={text}
           onChange={(e) => onChangeText(e.target.value)}
         ></textarea>
-        {hasError && <p className="error-message">Limit reached</p>}
+        {hasError && (
+          <p className="error-message">
+            Limit reached! Your text exceeds {textLimit} chracters.
+          </p>
+        )}
       </div>
       <div className="text__extras | flex">
         <div className="text__actions | flex">
