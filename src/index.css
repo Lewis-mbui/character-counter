@@ -369,8 +369,13 @@ input[type="checkbox"]:checked:hover {
 }
 
 .stats__cards {
-  --gap-grid: 0;
-  row-gap: 1rem;
+  --gap-grid: 1rem;
+}
+
+@media (min-width: 30rem) {
+  .stats__cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .stat-card {
@@ -380,9 +385,9 @@ input[type="checkbox"]:checked:hover {
   /* background-image: url(./assets/images/pattern-character-count.svg); */
   background-repeat: no-repeat;
   background-position: right -3.25rem center;
+  color: var(--clr-neutral-700);
 }
 
 .stat-card p {
-  color: var(--clr-neutral-700);
   margin-top: 0.5rem;
 }
