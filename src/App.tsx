@@ -2,9 +2,6 @@ import { useState } from "react";
 import Header from "./components/Header";
 import TextForm from "./components/TextForm";
 import StatCard from "./components/StatCard";
-import charactersIcon from "./assets/images/pattern-character-count.svg";
-import wordsIcon from "./assets/images/pattern-word-count.svg";
-import sentencesIcon from "./assets/images/pattern-sentence-count.svg";
 import getWordCount from "./utils/getWordCount";
 import getSentenceCount from "./utils/getSentenceCount";
 
@@ -28,24 +25,29 @@ function App() {
       />
 
       <div className="text-stats">
-        <StatCard
-          value={text.length}
-          description="Total Characters"
-          icon={charactersIcon}
-          color="purple"
-        />
-        <StatCard
-          value={getWordCount(text)}
-          description="Word Count"
-          icon={wordsIcon}
-          color="orange"
-        />
-        <StatCard
-          value={getSentenceCount(text)}
-          description="Sentence Count"
-          icon={sentencesIcon}
-          color="red"
-        />
+        <div className="stats__cards | grid">
+          <StatCard
+            value={text.length}
+            description="Total Characters"
+            icon="/images/pattern-character-count.svg"
+            color="purple"
+          />
+          <StatCard
+            value={getWordCount(text)}
+            description="Word Count"
+            icon="/images/pattern-word-count.svg"
+            color="orange"
+          />
+          <StatCard
+            value={getSentenceCount(text)}
+            description="Sentence Count"
+            icon="/images/pattern-sentence-count.svg"
+            color="red"
+          />
+        </div>
+        <div className="stats__density">
+          <h2>Letter Density</h2>
+        </div>
       </div>
     </div>
   );

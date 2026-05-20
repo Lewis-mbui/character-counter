@@ -362,3 +362,27 @@ input[type="checkbox"]:checked {
 input[type="checkbox"]:checked:hover {
   background-color: var(--clr-blue-500);
 }
+
+/* TEXT STATS */
+.text-stats {
+  outline: 2px solid green;
+}
+
+.stats__cards {
+  --gap-grid: 0;
+  row-gap: 1rem;
+}
+
+.stat-card {
+  padding: 1.6875rem 1.25rem;
+  border-radius: 0.75rem;
+  /* background-color: var(--clr-blue-400); */
+  /* background-image: url(./assets/images/pattern-character-count.svg); */
+  background-repeat: no-repeat;
+  background-position: right -3.25rem center;
+}
+
+.stat-card p {
+  color: var(--clr-neutral-700);
+  margin-top: 0.5rem;
+}
