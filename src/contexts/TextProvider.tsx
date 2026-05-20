@@ -45,7 +45,7 @@ interface TextContextType {
   dispatch: Dispatch<Action>;
 }
 
-const TextContext = createContext<TextContextType | null>(null);
+export const TextContext = createContext<TextContextType | null>(null);
 
 interface Props {
   children: ReactNode;
