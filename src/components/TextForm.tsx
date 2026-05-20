@@ -1,20 +1,12 @@
+import useText from "../hooks/useText";
 import getWordCount from "../utils/getWordCount";
 
-interface Props {
-  text: string;
-  textLimit: number | null;
-  toggleLimit: () => void;
-  onChangeText: (value: string) => void;
-  onChangeLimit: (value: number) => void;
-}
+const TextForm = () => {
+  const {
+    state: { text, textLimit },
+    dispatch,
+  } = useText();
 
-const TextForm = ({
-  text,
-  textLimit,
-  toggleLimit,
-  onChangeText,
-  onChangeLimit,
-}: Props) => {
   const totalWords = getWordCount(text);
   const readingSpeed = 230;
   const readingTime = Math.floor(totalWords / readingSpeed) || 1;
@@ -26,7 +18,7 @@ const TextForm = ({
     const regex = /^[0-9]+$/;
 
     if (!newLimit.trim()) {
-      onChangeLimit(0);
+      dispatch({ type: "SET_LIMIT", newLimit: 0 });
       return;
     }
 
@@ -34,7 +26,7 @@ const TextForm = ({
 
     if (newLimit.length > 5) return;
 
-    onChangeLimit(parseInt(e.target.value));
+    dispatch({ type: "SET_LIMIT", newLimit: parseInt(e.target.value) });
   };
 
   return (
@@ -46,7 +38,9 @@ const TextForm = ({
           name=""
           id=""
           value={text}
-          onChange={(e) => onChangeText(e.target.value)}
+          onChange={(e) =>
+            dispatch({ type: "SET_TEXT", value: e.target.value })
+          }
         ></textarea>
         {hasError && (
           <p className="error-message">
@@ -63,7 +57,9 @@ const TextForm = ({
           <div className="action__group | flex">
             <input
               checked={textLimit === null ? false : true}
-              onChange={() => toggleLimit()}
+              onChange={() => {
+                dispatch({ type: "TOGGLE_LIMIT" });
+              }}
               type="checkbox"
               name=""
               id="limit"
