@@ -13,6 +13,9 @@ const TextForm = ({
   onChangeText,
   onChangeLimit,
 }: Props) => {
+  const totalWords = text.split(" ").length;
+  const readingSpeed = 230;
+  const readingTime = Math.floor(totalWords / readingSpeed) || 1;
   const hasError = textLimit !== null && text.length > textLimit;
 
   const handleLimitChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -73,7 +76,10 @@ const TextForm = ({
             />
           )}
         </div>
-        <p className="text-reading-time">Approx reading time: &lt;1 minute</p>
+        <p className="text-reading-time">
+          Approx reading time: &lt;{readingTime} minute
+          {readingTime > 1 ? "s" : ""}
+        </p>
       </div>
     </div>
   );
