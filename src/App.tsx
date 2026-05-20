@@ -4,6 +4,7 @@ import TextForm from "./components/TextForm";
 import StatCard from "./components/StatCard";
 import getWordCount from "./utils/getWordCount";
 import getSentenceCount from "./utils/getSentenceCount";
+import LettersDisplay from "./components/LettersDisplay";
 
 function App() {
   const [text, setText] = useState("");
@@ -45,9 +46,7 @@ function App() {
             color="red"
           />
         </div>
-        <div className="stats__density">
-          <h2>Letter Density</h2>
-        </div>
+        <LettersDisplay text={text} />
       </div>
     </div>
   );
