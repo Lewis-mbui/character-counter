@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LetterGraph from "./LetterGraph";
 
 interface Props {
   text: string;
@@ -35,17 +36,23 @@ const LettersDisplay = ({ text }: Props) => {
 
   return (
     <div className="stats__density">
-      <h2>Letter Density</h2>
-      <div>
+      <h2 className="heading-large">Letter Density</h2>
+      <div className="letter-chart">
         {visibleDensity.map((d, index) => (
-          <p key={index}>
-            {d[0]}: {d[1]}/{letterCount}
-          </p>
+          <LetterGraph
+            key={index}
+            totalCount={letterCount}
+            letter={d[0]}
+            letterCount={d[1]}
+          />
         ))}
       </div>
       {densityArr.length > densityLimit && (
-        <button onClick={() => toggleLimit()}>
-          show {limit ? "more" : "less"}
+        <button
+          className={`btn-show text-med ${limit ? "" : "expanded"}`}
+          onClick={() => toggleLimit()}
+        >
+          See {limit ? "more" : "less"}
         </button>
       )}
     </div>

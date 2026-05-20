@@ -203,11 +203,7 @@ body {
   --gap-grid: 2.5rem;
   width: min(calc(100% - 2rem), 61.875rem);
   margin: 0 auto;
-  outline: 2px solid red;
-}
-
-.app > * {
-  /* background-color: lightblue; */
+  padding-bottom: 4rem;
 }
 
 @media (min-width: 37.5em) {
@@ -220,10 +216,6 @@ body {
 .header {
   justify-content: space-between;
   padding: 1rem 0;
-}
-
-.header > * {
-  /* outline: 3px solid darkred; */
 }
 
 .logo {
@@ -379,10 +371,6 @@ input[type="checkbox"]:checked:hover {
 }
 
 /* TEXT STATS */
-.text-stats {
-  outline: 2px solid green;
-}
-
 .stats__cards {
   --gap-grid: 1rem;
 }
@@ -403,4 +391,63 @@ input[type="checkbox"]:checked:hover {
 
 .stat-card p {
   margin-top: 0.5rem;
+}
+
+/* LETTER STATS */
+.stats__density {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.letter-chart {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.letter-graph {
+  white-space: nowrap;
+  display: grid;
+  grid-template-columns: 1rem 1fr auto;
+  column-gap: 0.875rem;
+}
+
+.bar-container {
+  width: 100%;
+  height: 0.75rem;
+  background-color: var(--bg-input);
+  border-radius: 100vw;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 100vw;
+  background-color: var(--clr-blue-400);
+}
+
+.btn-show {
+  cursor: pointer;
+  justify-self: start;
+  border: 0;
+  background-color: transparent;
+  color: var(--clr-body);
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn-show:after {
+  content: "";
+  min-width: 10px;
+  align-self: stretch;
+  background: url(./assets/images/chevron-dark.svg) no-repeat center / contain;
+  transition: transform 300ms ease-in-out;
+}
+
+[data-theme="dark"] .btn-show:after {
+  background: url(./assets/images/chevron-light.svg) no-repeat center / contain;
+}
+
+.btn-show.expanded::after {
+  transform: rotate(180deg);
 }
