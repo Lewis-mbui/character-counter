@@ -223,6 +223,16 @@ body {
   max-width: 11.25rem;
 }
 
+@media (min-width: 37.5em) {
+  .header {
+    padding: 2rem 0;
+  }
+
+  .logo {
+    max-width: 100%;
+  }
+}
+
 .theme-toggler {
   cursor: pointer;
   display: grid;
@@ -356,6 +366,7 @@ input[type="checkbox"]:checked:hover {
 }
 
 .error-message {
+  margin-top: 0.25rem;
   color: var(--clr-orange-800);
   display: flex;
   align-items: center;
