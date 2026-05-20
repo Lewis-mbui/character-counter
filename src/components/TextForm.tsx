@@ -1,3 +1,5 @@
+import getWordCount from "../utils/getWordCount";
+
 interface Props {
   text: string;
   textLimit: number | null;
@@ -13,7 +15,7 @@ const TextForm = ({
   onChangeText,
   onChangeLimit,
 }: Props) => {
-  const totalWords = text.split(" ").length;
+  const totalWords = getWordCount(text);
   const readingSpeed = 230;
   const readingTime = Math.floor(totalWords / readingSpeed) || 1;
   const hasError = textLimit !== null && text.length > textLimit;
