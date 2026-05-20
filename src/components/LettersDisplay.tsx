@@ -43,9 +43,11 @@ const LettersDisplay = ({ text }: Props) => {
           </p>
         ))}
       </div>
-      <button onClick={() => toggleLimit()}>
-        show {limit ? "more" : "less"}
-      </button>
+      {densityArr.length > densityLimit && (
+        <button onClick={() => toggleLimit()}>
+          show {limit ? "more" : "less"}
+        </button>
+      )}
     </div>
   );
 };
