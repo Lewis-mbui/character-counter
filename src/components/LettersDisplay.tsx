@@ -25,7 +25,6 @@ const LettersDisplay = ({ text }: Props) => {
   const visibleDensity = limit ? densityArr.slice(0, limit) : densityArr;
 
   const toggleLimit = () => {
-    console.log("clicked");
     setLimit((current) => (current ? null : densityLimit));
   };
 
