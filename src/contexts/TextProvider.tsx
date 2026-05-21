@@ -8,7 +8,7 @@ import {
 interface State {
   text: string;
   textLimit: number | null;
-  includeSpaces: boolean;
+  excludeSpaces: boolean;
 }
 
 type Action =
@@ -31,9 +31,9 @@ const reducer = (state: State, action: Action): State => {
         : { ...state, textLimit: 100 };
 
     case "TOGGLE_SPACES":
-      return state.includeSpaces
-        ? { ...state, includeSpaces: false }
-        : { ...state, includeSpaces: true };
+      return state.excludeSpaces
+        ? { ...state, excludeSpaces: false }
+        : { ...state, excludeSpaces: true };
 
     default:
       return state;
@@ -55,7 +55,7 @@ const TextProvider = ({ children }: Props) => {
   const [state, dispatch] = useReducer(reducer, {
     text: "",
     textLimit: null,
-    includeSpaces: false,
+    excludeSpaces: false,
   });
 
   return (

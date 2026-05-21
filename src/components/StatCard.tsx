@@ -1,11 +1,20 @@
+import useText from "../hooks/useText";
+
 interface Props {
+  id: string;
   value: number;
   description: string;
   color: "purple" | "orange" | "red";
   icon: string;
 }
 
-const StatCard = ({ value, description, color, icon }: Props) => {
+const StatCard = ({ id, value, description, color, icon }: Props) => {
+  const {
+    state: { excludeSpaces },
+  } = useText();
+
+  const noSpaceStr = id === "char-count" && excludeSpaces ? `(no space)` : "";
+
   const displayVal =
     value.toString().length < 3
       ? value.toString().padStart(2, "0")
@@ -28,7 +37,10 @@ const StatCard = ({ value, description, color, icon }: Props) => {
       }}
     >
       <h2 className="stat-card__title | heading-xl">{displayVal}</h2>
-      <p className="text-med">{description}</p>
+      <p className="text-med">
+        {description}
+        {` ${noSpaceStr}`}
+      </p>
     </div>
   );
 };
